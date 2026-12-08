@@ -1,0 +1,37 @@
+{
+  "name": "haronvisuals",
+  "version": "0.1.18",
+  "description": "HaronVisuals — backend API server",
+  "main": "main.js",
+  "author": "HaronVisuals",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "start:server": "node server.js",
+    "start:client": "electron .",
+    "obfuscate": "node obfuscate.js",
+    "build:native": "node-gyp rebuild --directory native",
+    "obfuscate:client": "node tools/obfuscate-client.js",
+    "build:client": "node tools/build-client.js",
+    "build:protected": "npm run obfuscate && electron-builder --config electron-builder.protected.yml",
+    "verify:asar": "node tools/verify-asar.js",
+    "test:protection": "node tools/test-gate.js && node tools/test-integrity.js",
+    "keygen:integrity": "node tools/ed25519-keygen.js",
+    "build": "echo 'No build step required'"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.5",
+    "electron-store": "^8.1.0",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@electron/fuses": "^1.8.0",
+    "electron": "^30.0.0",
+    "electron-builder": "^26.15.3",
+    "javascript-obfuscator": "^5.9.0"
+  }
+}
