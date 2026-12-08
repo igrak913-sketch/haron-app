@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080b10"><meta name="description" content="HARON VISUALS — визуальный клиент Minecraft и сообщество игроков"><title>HARON VISUALS — Играй по своим правилам</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@400;500;600&display=swap');
+:root{--bg:#0a090f;--panel:#151220;--panel2:#1a1629;--line:#2f2a46;--text:#f6f5fb;--muted:#9a94b0;--ice:#b4a8f5;--gold:#f4c879;--green:#75d6a2;--red:#ff818d;--shadow:0 24px 80px #0009}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#201b37 0,transparent 40%),radial-gradient(ellipse at 10% 20%,#1d1a29 0,transparent 42%),var(--bg);color:var(--text);font-family:'Golos Text',system-ui,sans-serif;min-height:100vh;overflow-x:hidden}button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}.snow{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}.flake{position:absolute;top:-20px;color:#edeafd;opacity:.7;animation:fall linear infinite;text-shadow:0 0 8px #cbc3f8}.flake:nth-child(3n){font-size:7px;opacity:.45}.flake:nth-child(3n+1){font-size:12px}.flake:nth-child(3n+2){font-size:5px}@keyframes fall{to{transform:translate3d(70px,110vh,0) rotate(360deg)}}.topline{height:2px;background:linear-gradient(90deg,transparent,#9685f1,#fff,#f5d28d,transparent)}header{position:sticky;top:0;z-index:20;background:#0b0913d9;backdrop-filter:blur(20px);border-bottom:1px solid #c8bdf818}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:1px}.brand img{width:43px;height:43px;border-radius:14px;object-fit:cover;box-shadow:0 0 28px #a799f435}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2.5px}.navlinks{display:flex;align-items:center;gap:28px;color:#c8c4d8;font-size:13px}.navlinks a:hover{color:var(--ice)}.actions{display:flex;align-items:center;gap:10px}.btn{border:1px solid #b7afda35;border-radius:13px;padding:12px 17px;background:#1e1a2f;color:var(--text);font-weight:800;font-size:12px;transition:.2s}.btn:hover{transform:translateY(-2px);border-color:#b9aef688;box-shadow:0 8px 26px #8e7bf020}.btn.primary{background:linear-gradient(135deg,#eae7fc,#a496e8);color:#110d1f;border:0}.btn.ghost{background:transparent}.btn.small{padding:9px 12px}.hero{position:relative;padding:96px 0 86px;min-height:610px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:45px}.eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid #a797f335;background:#c5bcf80c;color:#cbc3f8;padding:8px 12px;border-radius:30px;font-size:10px;letter-spacing:1.8px;font-weight:900}.pulse{width:7px;height:7px;border-radius:50%;background:#8be1b2;box-shadow:0 0 12px #8be1b2}.hero h1{font-size:clamp(42px,6.2vw,76px);line-height:1.02;letter-spacing:-3.5px;margin:25px 0 20px;font-weight:900}.hero h1 span{background:linear-gradient(100deg,#fff 10%,#bcb1f6 52%,#f5dca7);background-clip:text;color:transparent}.hero p{color:#b1acc6;line-height:1.8;max-width:540px;font-size:15px}.hero-ctas{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}.hero-note{margin-top:20px;color:#807b97;font-size:11px}.hero-art{position:relative}.hero-art img{width:100%;display:block;border-radius:28px;border:1px solid #bdb1f632;box-shadow:0 30px 100px #000a,0 0 70px #a697f314;transform:rotate(1deg);animation:float 7s ease-in-out infinite}.hero-art:before{content:'✦';position:absolute;right:-18px;top:-30px;font-size:58px;color:#d3ccf9;opacity:.6;animation:twinkle 3s infinite}.hero-art:after{content:'❄';position:absolute;left:-28px;bottom:24px;font-size:48px;color:#e0dbfb;opacity:.6}@keyframes float{50%{transform:translateY(-12px) rotate(-.5deg)}}@keyframes twinkle{50%{opacity:.2;transform:rotate(30deg)}}.section{padding:76px 0}.section-head{text-align:center;max-width:660px;margin:0 auto 38px}.kicker{color:#b2a5f5;font-size:10px;font-weight:900;letter-spacing:2.6px}.section h2{font-size:clamp(28px,4vw,42px);margin:12px 0;font-weight:900;letter-spacing:-1.3px}.section-head p{color:var(--muted);line-height:1.7;font-size:13px}.showcase{display:grid;grid-template-columns:1fr 1fr;gap:18px}.shot{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#161323;position:relative}.shot img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}.shot label{position:absolute;left:16px;top:16px;background:#0d091ace;border:1px solid #d2caf944;padding:8px 11px;border-radius:10px;font-size:10px;font-weight:900;letter-spacing:1px}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.feature,.faq,.mini-card{background:linear-gradient(145deg,#1a162add,#120f1c);border:1px solid var(--line);border-radius:19px;padding:22px}.feature .ico{font-size:24px}.feature h3{margin:14px 0 8px;font-size:15px}.feature p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}.faq-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.faq summary{cursor:pointer;font-weight:800;font-size:13px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";font-size:20px;line-height:1;color:var(--ice);transition:transform .25s}.faq[open] summary::after{transform:rotate(45deg)}.faq[open]{border-color:#b9aef655}.faq p{animation:fade .25s}.section{scroll-margin-top:90px}#faq,#visuals,#features{scroll-margin-top:90px}.faq p{color:var(--muted);font-size:12px;line-height:1.7;margin-bottom:0}.cta{border:1px solid #bbaff635;border-radius:25px;padding:40px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#38306477,transparent 70%),#161223}.cta h2{margin-top:0}.snowman{position:fixed;bottom:12px;z-index:2;font-size:44px;filter:drop-shadow(0 0 15px #b2a5f566);pointer-events:none;animation:snowmanBob 5s ease-in-out infinite}.snowman.left{left:18px}.snowman.right{right:18px;animation-delay:-2.5s}@keyframes snowmanBob{50%{transform:translateY(-8px) rotate(4deg)}}footer{border-top:1px solid #c6beea1c;padding:32px 0 40px;color:#7b7593;font-size:10px;line-height:1.8}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center}.discord{display:inline-flex;align-items:center;gap:9px;color:#d8d1fa}.discord svg{width:19px;height:19px;fill:currentColor}
+/* app windows */
+.overlay{display:none;position:fixed;inset:0;z-index:50;background:#07060ceF;backdrop-filter:blur(20px);overflow:auto;animation:fade .22s ease}.overlay.open{display:grid}@keyframes fade{from{opacity:0}to{opacity:1}}.app-shell{width:min(1180px,calc(100% - 32px));margin:26px auto 50px;min-height:calc(100vh - 76px);border:1px solid #b2a5f525;border-radius:24px;background:linear-gradient(150deg,#181427f5,#0f0c18f5);box-shadow:var(--shadow);overflow:hidden}.app-top{height:72px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#161223}.app-brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:1px}.app-brand img{width:34px;height:34px;object-fit:cover;border-radius:10px}.app-body{display:grid;grid-template-columns:230px 1fr;min-height:650px}.side{padding:22px 14px;border-right:1px solid var(--line);background:#0f0d19}.side-user{display:flex;align-items:center;gap:11px;padding:10px 8px 20px;border-bottom:1px solid var(--line);margin-bottom:16px}.avatar{width:44px;height:44px;border-radius:15px;object-fit:cover;background:#2b2447;border:1px solid #b4a8f555}.side-user strong{display:block;font-size:12px}.side-user small{color:var(--muted);font-size:10px}.side-btn{width:100%;display:flex;align-items:center;gap:11px;text-align:left;border:0;background:transparent;color:#9b95b4;padding:12px;border-radius:11px;font-size:12px;font-weight:800;margin:3px 0}.side-btn:hover,.side-btn.active{background:#baaef615;color:#ece9fd}.side-btn .count{margin-left:auto;background:#a697f3;color:#0d0a1a;border-radius:20px;padding:2px 7px;font-size:10px}.app-main{padding:28px;min-width:0}.app-title{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:23px}.app-title h2{margin:0;font-size:25px}.app-title p{margin:5px 0 0;color:var(--muted);font-size:11px}.pane{display:none}.pane.active{display:block;animation:fade .2s}.profile-cover{height:160px;border-radius:19px;position:relative;background:linear-gradient(115deg,#251e45,#342d55 48%,#45405c);overflow:hidden;border:1px solid #c5bcf830}.profile-cover:before{content:'❄  ✦  ❄';position:absolute;right:30px;top:25px;font-size:35px;color:#e8e5fc88}.profile-cover img{width:100%;height:100%;object-fit:cover;opacity:.65}.profile-info{display:flex;align-items:end;gap:17px;padding:0 20px;margin-top:-39px;position:relative}.profile-info .avatar{width:88px;height:88px;border-radius:25px;border:4px solid #171325}.profile-info h2{font-size:21px;margin:0 0 3px}.muted{color:var(--muted)}.tiny{font-size:10px}.status{display:inline-flex;align-items:center;gap:6px;color:#a5dfbd;font-size:10px}.status:before{content:'';width:7px;height:7px;border-radius:50%;background:#75d6a2}.bio{margin:18px 20px;color:#b5b1c7;font-size:12px;line-height:1.7}.profile-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-top:17px}.card{border:1px solid var(--line);background:#161223;border-radius:17px;padding:18px}.card h3{font-size:13px;margin:0 0 15px}.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#1f1a31;border:1px solid #b2a5f518;padding:13px;border-radius:13px}.stat b{display:block;font-size:19px}.stat small{color:var(--muted);font-size:9px}.server-row,.friend-row{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid #2c2740}.server-row:last-child,.friend-row:last-child{border:0}.server-icon{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#262044}.server-row strong,.friend-row strong{font-size:11px;display:block}.server-row small,.friend-row small{font-size:9px;color:var(--muted)}.right{margin-left:auto}.field{display:grid;gap:7px;margin:12px 0}.field label{font-size:10px;color:#b1acc6;font-weight:800}.field input,.field textarea,.field select{width:100%;border:1px solid #352f4e;border-radius:11px;padding:12px;background:#100d1b;color:#f5f4fb;outline:none;font-size:12px}.field textarea{min-height:86px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:#a899f4}.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.avatar-preview{display:flex;align-items:center;gap:15px}.avatar-preview img{width:70px;height:70px;object-fit:cover;border-radius:20px}.friend-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}.friend-tab{border:1px solid var(--line);background:#120f1e;color:#a39ebc;padding:9px 13px;border-radius:10px;font-size:10px;font-weight:800}.friend-tab.active{background:#baaef61b;color:#eeebfd;border-color:#9e8df266}.friend-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}.friend-tile{display:flex;align-items:center;gap:12px;background:#171327;border:1px solid var(--line);padding:13px;border-radius:15px;cursor:pointer}.friend-tile:hover{border-color:#aa9cf477;transform:translateY(-1px)}.friend-tile img{width:43px;height:43px;border-radius:14px;object-fit:cover}.friend-tile strong{font-size:11px;display:block}.friend-tile small{font-size:9px;color:var(--muted)}.empty{border:1px dashed #463e65;border-radius:15px;padding:30px;text-align:center;color:var(--muted);font-size:12px;grid-column:1/-1}.setting-group{margin:14px 0;border:1px solid var(--line);border-radius:15px;overflow:hidden}.setting-head{padding:14px 16px;background:#1c182d;font-size:12px;font-weight:900}.setting-line{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:13px 16px;border-top:1px solid #2b263f}.setting-line strong{font-size:11px;display:block}.setting-line small{color:var(--muted);font-size:9px}.setting-line select{max-width:190px;background:#100d1b;color:#eeecfa;border:1px solid #352f4e;border-radius:9px;padding:8px;font-size:10px}.switch{width:38px;height:22px;border-radius:20px;background:#3e3856;border:0;position:relative}.switch:after{content:'';position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s}.switch.on{background:#806fda}.switch.on:after{left:19px}.profile-public{padding:22px}.public-head{display:flex;align-items:center;gap:15px}.public-head img{width:82px;height:82px;border-radius:25px;object-fit:cover}.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:#eae7fc;color:#100c1f;padding:12px 18px;border-radius:12px;font-size:12px;font-weight:900;opacity:0;pointer-events:none;transition:.25s;z-index:100}.toast.show{opacity:1;transform:translate(-50%,0)}.intro{position:fixed;inset:0;background:#0a0811;z-index:100;display:grid;place-items:center;animation:introAway 1.4s 1.5s forwards;pointer-events:none}.intro-inner{text-align:center;animation:logoIn 1s ease}.intro img{width:84px;height:84px;object-fit:cover;border-radius:26px;box-shadow:0 0 60px #9c8cf266}.intro h2{font-size:22px;letter-spacing:5px;margin:18px 0 5px}.intro p{font-size:9px;color:#a59ae0;letter-spacing:4px}@keyframes logoIn{from{opacity:0;transform:scale(.8);filter:blur(8px)}to{opacity:1;transform:scale(1);filter:blur(0)}}@keyframes introAway{to{opacity:0;visibility:hidden}}
+@media(max-width:850px){.navlinks{display:none}.hero{grid-template-columns:1fr;padding:65px 0}.hero-art{max-width:600px;margin:auto}.feature-grid{grid-template-columns:1fr 1fr}.app-body{grid-template-columns:1fr}.side{display:flex;overflow:auto;border-right:0;border-bottom:1px solid var(--line);padding:9px;gap:5px}.side-user{display:none}.side-btn{white-space:nowrap;width:auto;margin:0}.side-btn .count{margin-left:2px}.app-main{padding:20px}.profile-grid{grid-template-columns:1fr}}@media(max-width:560px){.wrap{width:calc(100% - 28px)}.nav{height:66px}.brand img{width:37px;height:37px}.actions .btn.ghost{display:none}.hero h1{letter-spacing:-2px}.showcase,.feature-grid,.faq-list,.friend-list,.row2{grid-template-columns:1fr}.section{padding:54px 0}.cta{padding:28px 18px}.foot{display:block}.foot>*{margin:10px 0}.snowman{font-size:30px}.app-shell{width:calc(100% - 12px);margin:6px auto 20px;border-radius:17px}.app-top{padding:0 14px}.app-main{padding:15px}.app-title h2{font-size:20px}.profile-info{padding:0 10px;gap:11px}.profile-info .avatar{width:70px;height:70px}.stat-grid{grid-template-columns:repeat(3,1fr)}.stat{padding:10px}.setting-line{align-items:flex-start}.setting-line select{max-width:140px}}
+
+.hero-art .av-stage{position:relative;width:min(100%,470px);aspect-ratio:1/1;margin:auto;display:grid;place-items:center;animation:avFloat 6s ease-in-out infinite}
+.hero-art .av-aura{position:absolute;inset:-8%;border-radius:50%;background:radial-gradient(circle,#b9a6ff55 0,#a697f322 45%,transparent 70%);filter:blur(24px);animation:avPulse 4s ease-in-out infinite}
+.hero-art .av-ring{position:absolute;inset:-3%;border-radius:34px;padding:2px;background:conic-gradient(from 0deg,transparent 0 55%,#fff 75%,#b9a6ff 85%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:avSpin 6s linear infinite}
+.hero-art .av-card{position:relative;width:100%;height:100%;border-radius:30px;overflow:hidden;border:1px solid #cdb9ff40;box-shadow:0 30px 100px #000b,0 0 80px #9d86ff30}
+.hero-art .av-card img{width:100%;height:100%;object-fit:cover;border:0;border-radius:0;box-shadow:none;transform:none;animation:avZoom 12s ease-in-out infinite}
+.hero-art .av-shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#ffffff40 50%,transparent 65%);transform:translateX(-120%);animation:avShine 5s ease-in-out infinite}
+.hero-art .sp{position:absolute;font-style:normal;color:#e6dcff;text-shadow:0 0 12px #c4b2ff;animation:twinkle 3s infinite}
+.hero-art .s1{top:2%;left:6%;font-size:26px}.hero-art .s2{top:18%;right:-2%;font-size:20px;animation-delay:.8s}.hero-art .s3{bottom:8%;right:8%;font-size:30px;animation-delay:1.6s}.hero-art .s4{bottom:22%;left:-3%;font-size:18px;animation-delay:2.2s}
+@keyframes avFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-14px) rotate(1deg)}}
+@keyframes avPulse{0%,100%{opacity:.6;transform:scale(.96)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes avSpin{to{transform:rotate(360deg)}}
+@keyframes avZoom{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes avShine{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+@media(prefers-reduced-motion:reduce){.hero-art .av-stage,.hero-art .av-aura,.hero-art .av-ring,.hero-art .av-card img,.hero-art .av-shine,.hero-art .sp{animation:none}}
+
+.cmp{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;border:1px solid #bdb1f632;box-shadow:0 30px 100px #000a,0 0 70px #a697f314;user-select:none;background:#0f0d19}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.cmp-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.cmp-line{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:linear-gradient(#fff,#cbc3f8);box-shadow:0 0 18px #cbc3f8;pointer-events:none}
+.cmp-knob{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;display:grid;place-items:center;background:#110d1fe6;border:2px solid #fff;color:#fff;font-size:18px;box-shadow:0 6px 24px #000a;backdrop-filter:blur(6px)}
+.cmp-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.cmp:focus-within .cmp-knob{box-shadow:0 0 0 3px #b4a8f588,0 6px 24px #000a}
+.cmp-label{position:absolute;top:14px;padding:7px 12px;border-radius:10px;background:#08060fb3;border:1px solid #c8bdf830;font-size:10px;font-weight:900;letter-spacing:1.5px;backdrop-filter:blur(8px);pointer-events:none}
+.cmp-label.l{left:14px}.cmp-label.r{right:14px;color:var(--ice)}
+.cmp-hint{text-align:center;color:var(--muted);font-size:12px;margin:14px 0 0}
+.snow-btn{padding:9px 12px;background:transparent}
+.snow-btn[aria-pressed="false"]{opacity:.55;text-decoration:line-through}
+body.no-snow .snow,body.no-snow .snowman{display:none}
+@media(max-width:560px){.cmp{border-radius:16px}.cmp-label{font-size:8px;padding:5px 8px;top:8px}.cmp-label.l{left:8px}.cmp-label.r{right:8px}.cmp-knob{width:38px;height:38px;margin:-19px 0 0 -19px}.snow-btn{padding:8px 10px;font-size:11px}.actions{gap:6px}}
+
+.dl-meta{margin-top:14px;color:#a9a3c2;font-size:11px;letter-spacing:.5px}
+.snow-btn .lbl{display:inline}
+.price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.price{position:relative;display:flex;flex-direction:column;gap:6px;padding:26px 22px;border-radius:19px;border:1px solid var(--line);background:linear-gradient(145deg,#1a162add,#120f1c);transition:transform .2s,border-color .2s,box-shadow .2s}
+.price:hover{transform:translateY(-5px);border-color:#b9aef688;box-shadow:0 14px 40px #8e7bf022}
+.price h3{margin:0;font-size:12px;letter-spacing:2.4px;color:#cbc3f8;text-transform:uppercase}
+.price .amt{font-size:40px;font-weight:900;letter-spacing:-1.5px;margin-top:8px}
+.price .per{color:var(--muted);font-size:12px;line-height:1.6;flex:1}
+.price .go{margin-top:16px;display:inline-block;text-align:center;border:1px solid #b7afda35;border-radius:13px;padding:11px 14px;background:#1e1a2f;font-weight:800;font-size:12px}
+.price:hover .go{background:linear-gradient(135deg,#eae7fc,#a496e8);color:#110d1f;border-color:transparent}
+.price .badge{position:absolute;top:14px;right:14px;padding:4px 9px;border-radius:20px;font-size:9px;font-weight:900;letter-spacing:1px;background:#a697f322;color:var(--ice);border:1px solid #a697f344}
+.price .badge.gold{background:#f4c87922;color:var(--gold);border-color:#f4c87966}
+.price.featured{border-color:#f4c87980;background:radial-gradient(ellipse at 50% 0%,#f4c87922,transparent 65%),linear-gradient(145deg,#1c1829,#120f1c);box-shadow:0 0 50px #f4c87918}
+.price-note{text-align:center;color:#807b97;font-size:11px;margin:22px 0 0}
+.socials{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.av-card{cursor:pointer;outline:none}.av-card:focus-visible{box-shadow:0 0 0 3px #b4a8f588}
+.shard{position:absolute;left:50%;top:50%;pointer-events:none;z-index:5;background:linear-gradient(135deg,#fff,#c4b2ff 60%,#a697f3);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);filter:drop-shadow(0 0 6px #d8ccff)}
+html.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;transition-delay:calc(var(--i,0)*90ms)}
+html.js .reveal.in{opacity:1;transform:none}
+@media(max-width:850px){.price-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.price-grid{grid-template-columns:1fr}.snow-btn .lbl{display:none}.hero-ctas .btn{flex:1 1 100%;text-align:center}}
+@media(prefers-reduced-motion:reduce){html.js .reveal{opacity:1;transform:none;transition:none}}
+
+/* ===== visual refresh: violet crystal, chamfered corners ===== */
+:root{--lav:#b4a8f5}
+body{background:radial-gradient(ellipse 55% 45% at 80% 10%,#2b2252 0,transparent 70%),var(--bg)}
+h1,h2,h3,.brand span,.price .amt,.intro h2{font-family:Unbounded,'Golos Text',system-ui,sans-serif}
+header{background:#0a090fe8;border-bottom:1px solid var(--line)}
+.nav{height:68px}
+.brand span{font-weight:600;font-size:13px;letter-spacing:.06em}
+.brand img{width:36px;height:36px;border-radius:0;box-shadow:none;clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)}
+.navlinks{color:#bdb8d2;font-size:14px}.navlinks a:hover{color:#fff}
+.btn{border:0;border-radius:0;background:#241e3a;color:var(--text);font-weight:600;font-size:13px;padding:12px 18px;clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);transition:background .15s,color .15s}
+.btn:hover{transform:none;box-shadow:none;background:#312950}
+.btn.primary{background:#e9e4ff;color:#15102b}.btn.primary:hover{background:#fff}
+.btn.ghost{background:transparent;color:var(--muted)}.btn.ghost:hover{background:transparent;color:#fff}
+.btn:focus-visible,.av-card:focus-visible{outline:2px solid var(--lav);outline-offset:-4px}
+.btn.small{padding:9px 13px}
+.snow-btn{background:transparent;color:var(--muted);padding:9px 11px;font-weight:500;opacity:1;text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+.snow-btn:hover{background:transparent;color:#fff}
+.snow-btn::before{content:'';width:7px;height:7px;border:1.5px solid currentColor;transform:rotate(45deg)}
+.snow-btn[aria-pressed="true"]{color:var(--text)}.snow-btn[aria-pressed="true"]::before{background:var(--lav);border-color:var(--lav)}
+.snow-btn[aria-pressed="false"]{opacity:1;text-decoration:none}
+.snow-btn .lbl{display:inline}
+.flake{font-size:0;width:5px;height:5px;border-radius:50%;background:#e6e1ff;text-shadow:none;box-shadow:0 0 6px #cfc6ff}
+.flake:nth-child(3n){width:3px;height:3px;font-size:0;opacity:.4}.flake:nth-child(3n+1){width:7px;height:7px;font-size:0;opacity:.45}.flake:nth-child(3n+2){font-size:0}
+.snowman{display:none}
+.intro{background:#0a090f}.intro img{border-radius:0;box-shadow:none;clip-path:polygon(20px 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%,0 20px)}.intro h2{font-weight:500;letter-spacing:.12em;font-size:18px}
+
+/* hero */
+.hero{padding:72px 0 84px;min-height:0;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:56px}
+.hero h1{font-size:clamp(32px,4.9vw,62px);font-weight:600;letter-spacing:-.035em;line-height:1.06;margin:0 0 24px}
+.hero p{color:#aaa4c0;font-size:16px;line-height:1.65;max-width:440px}
+.hero-ctas{margin-top:34px;gap:10px;align-items:center}
+.hero-art:before,.hero-art:after{content:none}
+.hero-art .av-ring,.hero-art .sp{display:none}
+.hero-art .av-stage{filter:drop-shadow(0 30px 50px #000c)}
+.hero-art .av-card{border:0;border-radius:0;box-shadow:none;clip-path:polygon(44px 0,100% 0,100% calc(100% - 44px),calc(100% - 44px) 100%,0 100%,0 44px)}
+.hero-art .av-aura{background:radial-gradient(circle,#7d6bd166 0,#3a2f7a22 50%,transparent 72%)}
+.hero-art .av-shine{animation-duration:7s}
+
+/* section heads: left aligned, two columns */
+.section{padding:88px 0}
+.section-head{text-align:left;max-width:none;margin:0 0 40px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:12px 56px;align-items:end}
+.section h2{font-size:clamp(25px,3.3vw,38px);font-weight:600;letter-spacing:-.03em;line-height:1.12;margin:0}
+.section-head p{margin:0;font-size:15px;color:var(--muted);line-height:1.6;max-width:420px}
+
+/* slider */
+.cmp{border:0;border-radius:0;box-shadow:none;clip-path:polygon(30px 0,100% 0,100% calc(100% - 30px),calc(100% - 30px) 100%,0 100%,0 30px)}
+.cmp-label{border:0;border-radius:0;background:#0a090fcc;font-size:12px;font-weight:600;letter-spacing:0;padding:7px 11px;backdrop-filter:none}
+.cmp-label.r{color:var(--text)}
+.cmp-line{width:1px;margin-left:0;background:#fff;box-shadow:none}
+.cmp-knob{width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:0;transform:rotate(45deg);background:#0a090f;border:1.5px solid #fff;box-shadow:none;backdrop-filter:none}
+.cmp:focus-within .cmp-knob{box-shadow:0 0 0 3px #b4a8f5aa}
+
+/* features: rows, no icons */
+.feature-grid{display:block;border-top:1px solid var(--line)}
+.feature{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:10px 56px;align-items:baseline;padding:26px 0;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0}
+.feature h3{margin:0;font-size:19px;font-weight:500;letter-spacing:-.01em}
+.feature p{font-size:15px;line-height:1.6;color:var(--muted);max-width:420px}
+
+/* pricing: price list */
+.price-grid{display:block;border-top:1px solid var(--line)}
+.price{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.45fr) auto;gap:20px;align-items:center;padding:24px 0;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;transition:none}
+.price:hover{transform:none;box-shadow:none;border-color:var(--line)}
+.price .pn h3{margin:0;font-size:19px;font-weight:500;letter-spacing:-.01em;color:var(--text);text-transform:none}
+.price .per{flex:none;margin-top:5px;font-size:13px;color:var(--muted)}
+.price .amt{margin:0;font-size:26px;font-weight:500;letter-spacing:-.03em}
+.price .go{margin:0;border:0;border-radius:0;background:#241e3a;padding:12px 18px;font-size:13px;font-weight:600;clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)}
+.price:hover .go{background:#e9e4ff;color:#15102b;border:0}
+.price.featured{margin:0 -24px;padding:24px;background:#1b1635;border:0;box-shadow:none;clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px)}
+.price.featured .go{background:#e9e4ff;color:#15102b}
+.price-note{text-align:left;font-size:13px;color:var(--muted);margin:20px 0 0;max-width:520px}
+
+/* faq: plain list */
+.faq-list{display:block;border-top:1px solid var(--line)}
+.faq{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:20px 0}
+.faq[open]{border-color:var(--line)}
+.faq summary{font-size:17px;font-weight:500;letter-spacing:-.01em}
+.faq summary::after{color:var(--lav);font-size:22px}
+.faq p{font-size:15px;line-height:1.65;max-width:660px;margin:12px 0 0}
+
+/* cta */
+.cta{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;text-align:left;border:0;border-radius:0;padding:44px;background:#1b1635;clip-path:polygon(30px 0,100% 0,100% calc(100% - 30px),calc(100% - 30px) 100%,0 100%,0 30px)}
+.cta h2{margin:0 0 8px}.cta p{margin:0;color:#aaa4c0}
+
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+.discord{color:var(--text)}.discord:hover{color:var(--lav)}
+html.js .reveal{transform:translateY(10px);transition:opacity .6s ease,transform .6s ease;transition-delay:0s}
+
+@media(max-width:850px){
+ .hero{grid-template-columns:1fr;padding:48px 0 60px;gap:40px}
+ .section{padding:60px 0}
+ .section-head,.feature{grid-template-columns:1fr}
+ .price{grid-template-columns:1fr auto;row-gap:14px}
+ .price .go{grid-column:1/-1;text-align:center}
+ .price.featured{margin:0 -16px;padding:20px 16px}
+ .cta{grid-template-columns:1fr;padding:30px 22px}
+}
+@media(max-width:560px){.nav{height:60px}.actions .btn.ghost{display:none}.snow-btn{padding:8px 8px}}
+.actions .btn{white-space:nowrap}
+@media(max-width:560px){.brand span{display:none}.actions{gap:2px}.actions .btn.primary{padding:10px 12px;font-size:12px}.hero-art .av-stage{width:100%}.hero-art .av-aura{inset:0}.price.featured{margin:0 -16px;padding:20px 16px}}
+
+.nav-ava{display:none;width:20px;height:20px;object-fit:cover;vertical-align:middle;margin:-3px 9px -3px -4px;clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px)}
+.nav-ava.on{display:inline-block}
+.avatar-preview.drop{outline:2px dashed var(--lav);outline-offset:6px}
+.crop{position:fixed;inset:0;z-index:120;display:grid;place-items:center;background:#05040af0;padding:16px}
+.crop[hidden]{display:none}
+.crop-box{width:min(380px,100%);background:#151220;padding:22px;clip-path:polygon(20px 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%,0 20px)}
+.crop-box h3{margin:0 0 4px;font-family:Unbounded,'Golos Text',sans-serif;font-weight:500;font-size:17px}
+.crop-box p{margin:0 0 14px;color:var(--muted);font-size:13px}
+.crop canvas{display:block;width:100%;aspect-ratio:1/1;background:#0a090f;cursor:grab;touch-action:none}
+.crop canvas:active{cursor:grabbing}
+.crop input[type=range]{width:100%;margin:16px 0 4px;accent-color:#b4a8f5}
+.crop-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+</style></head><body>
+<div class="intro"><div class="intro-inner"><img src="assets/haron-avatar.webp" alt="HARON"><h2>HARON VISUALS</h2></div></div><div class="snow" id="snow"></div>
+<header><div class="wrap nav"><a class="brand" href="#home"><img src="assets/haron-avatar.webp" alt="H"><span>HARON VISUALS</span></a><nav class="navlinks"><a href="#visuals">Визуалы</a><a href="#features">Возможности</a><a href="#pricing">Тарифы</a><a href="#faq">FAQ</a></nav><div class="actions"><button class="btn snow-btn" id="snowBtn" type="button" aria-pressed="true" title="Включить или выключить снег"><span class="lbl">Снег</span></button><button class="btn snow-btn" id="soundBtn" type="button" aria-pressed="false" title="Звук интерфейса" aria-label="Звук интерфейса"><span class="lbl">Звук</span></button><button class="btn ghost" onclick="openApp('friends')">Друзья</button><button class="btn primary" onclick="openApp('profile')"><img class="nav-ava" id="navAva" alt="">Личный кабинет</button></div></div></header>
+<main id="home"><section class="wrap hero"><div><h1>Играй по<br>своим правилам</h1><p>HARON VISUALS — визуальный клиент для Minecraft. Настрой атмосферу игры под себя, собери свой стиль и играй с комфортом.</p><div class="hero-ctas"><button class="btn primary" id="dlBtn" type="button">Скачать клиент</button><button class="btn" onclick="openApp('profile')">Личный кабинет</button><a class="btn ghost" href="#visuals">Смотреть визуалы</a></div><div class="dl-meta" id="dlMeta" hidden></div></div><div class="hero-art"><div class="av-stage"><div class="av-aura"></div><div class="av-card" id="avCard" role="button" tabindex="0" aria-label="Аватар HARON VISUALS"><img src="assets/haron-avatar.webp" alt="HARON VISUALS"><span class="av-shine"></span></div></div></div></section>
+<section class="section" id="visuals"><div class="wrap"><div class="section-head"><h2>Один и тот же мир — до и после</h2><p>Тяни ползунок: слева обычный Minecraft, справа с HARON VISUALS.</p></div><div class="cmp" id="cmp" style="--pos:50%"><img class="cmp-after" src="assets/minecraft-after.webp" alt="Minecraft с HARON VISUALS" loading="lazy" draggable="false"><div class="cmp-before"><img src="assets/minecraft-before.webp" alt="Minecraft до" loading="lazy" draggable="false"></div><span class="cmp-label l">Без клиента</span><span class="cmp-label r">С HARON VISUALS</span><div class="cmp-line"><span class="cmp-knob"></span></div><input class="cmp-range" id="cmpRange" type="range" min="0" max="100" value="50" aria-label="Сравнение: до и после HARON VISUALS"></div></div></section>
+<section class="section" id="features"><div class="wrap"><div class="section-head"><h2>Профиль, друзья, приватность</h2><p>Всё это уже есть в личном кабинете.</p></div><div class="feature-grid"><article class="feature"><h3>Твой стиль</h3><p>Настраивай оформление профиля, аватар и фон под своё настроение.</p></article><article class="feature"><h3>Друзья и заявки</h3><p>Находи игроков по уникальному username, отправляй и принимай заявки.</p></article><article class="feature"><h3>Приватность</h3><p>Управляй видимостью профиля, списка друзей, статистики и общения.</p></article></div></div></section>
+<section class="section" id="pricing"><div class="wrap"><div class="section-head"><h2>Тарифы</h2><p>Оплата проходит на FunPay: нажми на тариф, и откроется страница лота.</p></div><div class="price-grid">
+<a class="price" href="https://funpay.com/lots/offer?id=83567461" target="_blank" rel="noopener noreferrer"><div class="pn"><h3>30 дней</h3><div class="per">≈ 6,6 ₽ в день</div></div><div class="amt">199 ₽</div><span class="go">Купить на FunPay</span></a>
+<a class="price" href="https://funpay.com/lots/offer?id=83567423" target="_blank" rel="noopener noreferrer"><div class="pn"><h3>90 дней</h3><div class="per">≈ 4,4 ₽ в день</div></div><div class="amt">399 ₽</div><span class="go">Купить на FunPay</span></a>
+<a class="price featured" href="https://funpay.com/lots/offer?id=84186384" target="_blank" rel="noopener noreferrer"><div class="pn"><h3>Навсегда</h3><div class="per">Один платёж, без продлений</div></div><div class="amt">599 ₽</div><span class="go">Купить на FunPay</span></a>
+<a class="price" href="https://funpay.com/lots/offer?id=83567494" target="_blank" rel="noopener noreferrer"><div class="pn"><h3>BETA</h3><div class="per">Подробности на странице лота</div></div><div class="amt">250 ₽</div><span class="go">Купить на FunPay</span></a>
+</div><p class="price-note">FunPay — сторонняя площадка. Если возникнут вопросы по покупке, напиши нам в Discord или Telegram.</p></div></section>
+<section class="section" id="faq"><div class="wrap"><div class="section-head"><h2>Вопросы и ответы</h2><p>Не нашёл ответ — напиши в Discord или Telegram.</p></div><div class="faq-list"><details class="faq"><summary>Почему браузер может предупредить о загрузке?</summary><p>HARON VISUALS — независимый проект. Новые исполняемые файлы могут вызывать стандартные предупреждения браузера или Windows SmartScreen. Загружайте файлы только из официальных источников и проверяйте их перед запуском.</p></details><details class="faq"><summary>Где находится файл после загрузки?</summary><p>Обычно он сохраняется в папке «Загрузки» (Downloads), если в настройках браузера не выбрана другая папка.</p></details><details class="faq"><summary>Нужно ли устанавливать Java?</summary><p>Это зависит от сборки клиента. Если HARON Launcher включает собственную среду Java, отдельная установка не потребуется. Проверяйте требования конкретной версии.</p></details><details class="faq"><summary>Как обновляется клиент?</summary><p>Если для вашей версии доступен официальный лаунчер с автообновлением, он предложит установить обновление перед запуском. Следите за новостями HARON VISUALS.</p></details><details class="faq"><summary>Что делать, если клиент не запускается?</summary><p>Проверьте системные требования, подключение к интернету и карантин антивируса. Убедитесь, что скачали актуальную версию из официального источника. Если проблема останется, обратитесь в поддержку.</p></details><details class="faq"><summary>Как купить подписку?</summary><p>Открой раздел «Тарифы», выбери срок — откроется страница лота на FunPay. Если что-то непонятно, напиши нам в Discord или Telegram.</p></details><details class="faq"><summary>Как добавить друга?</summary><p>Откройте личный кабинет → Друзья и найдите игрока по username. Отправленная заявка появится у него во входящих.</p></details></div></div></section>
+<section class="wrap section"><div class="cta"><div><h2>Создай профиль и добавь друзей</h2><p class="muted">Личный кабинет открывается прямо на сайте.</p></div><button class="btn primary" onclick="openApp('profile')">Создать профиль</button></div></section></main>
+<footer><div class="wrap foot"><div>® HARON VISUALS 2026. All rights reserved.<br>ООО «Ал-А-Бер» · 137229-3301-ООО · Кыргызская Республика, Бишкек, Первомайский район, пр. Жибек-Жолу-Васт, 556</div><div class="socials"><a class="discord" data-social="discord" href="https://discord.gg/GCAcjCWGx" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M19.7 5.3A18 18 0 0 0 15.3 4l-.5 1a16 16 0 0 0-5.6 0l-.5-1a18 18 0 0 0-4.4 1.3C1.5 9.4.7 13.4 1.1 17.4a18 18 0 0 0 5.4 2.7l1.2-2a11 11 0 0 1-1.9-.9l.5-.4a13 13 0 0 0 11.4 0l.5.4a11 11 0 0 1-1.9.9l1.2 2a18 18 0 0 0 5.4-2.7c.5-4.7-.8-8.7-3.2-12.1ZM8.6 14.8c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.8 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg> Discord</a><a class="discord" href="https://t.me/haronvisuals" data-social="telegram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M21.5 3.6 2.7 10.9c-1.3.5-1.3 1.3-.2 1.6l4.8 1.5 1.9 5.8c.2.6.4.9.9.9s.7-.2 1-.5l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.8-.8L23 5.2c.3-1.3-.5-1.9-1.5-1.6ZM9 13.6l9.7-6.1c.5-.3.9-.1.5.2l-8 7.2-.3 3.3L9 13.6Z"/></svg> Telegram</a></div></div></footer>
+<!-- Auth overlay -->
+<div class="overlay" id="authOverlay" style="place-items:center;z-index:60"><div style="width:min(420px,calc(100% - 32px));background:#151220;padding:32px;border-radius:24px;border:1px solid #b2a5f525"><div style="text-align:center;margin-bottom:24px"><img src="assets/haron-avatar.webp" style="width:64px;height:64px;border-radius:20px;margin-bottom:12px"><h2 style="margin:0;font-size:20px">HARON VISUALS</h2><p class="muted tiny" style="margin-top:6px">Войди или создай аккаунт</p></div><div id="authTabs" style="display:flex;gap:8px;margin-bottom:20px"><button class="btn small primary" style="flex:1" id="tabLogin" onclick="switchAuthTab('login')">Вход</button><button class="btn small" style="flex:1" id="tabRegister" onclick="switchAuthTab('register')">Регистрация</button></div><div id="authForm"><div class="field"><label>Логин</label><input id="authUsername" placeholder="Твой username" maxlength="32"></div><div class="field"><label>Пароль</label><input id="authPassword" type="password" placeholder="Пароль" maxlength="64"></div><button class="btn primary" style="width:100%;margin-top:12px" id="authSubmit" onclick="submitAuth()">Войти</button></div><p class="muted tiny" style="text-align:center;margin-top:16px">Регистрируясь, ты принимаешь правила сообщества HARON VISUALS</p></div></div>
+<script>
+let authMode='login';
+function switchAuthTab(mode){
+  authMode=mode;
+  $('#tabLogin').classList.toggle('primary',mode==='login');
+  $('#tabRegister').classList.toggle('primary',mode==='register');
+  $('#authSubmit').textContent=mode==='login'?'Войти':'Создать аккаунт';
+}
+function submitAuth(){
+  const username=$('#authUsername').value.trim();
+  const password=$('#authPassword').value;
+  if(!username||!password){toast('Заполни все поля');return}
+  if(authMode==='login'){login(username,password)}else{register(username,password)}
+}
+</script>
+<!-- Separate account application window -->
+<div class="overlay" id="app"><div class="app-shell"><div class="app-top"><div class="app-brand"><img src="assets/haron-avatar.webp" alt="H"><span>HARON <span style="color:#b4a8f5">Account</span></span></div><div style="display:flex;gap:9px"><button class="btn small ghost" onclick="logout()">Выйти</button><button class="btn small ghost" onclick="openApp('settings')">⚙ Настройки</button><button class="btn small" onclick="closeApp()">✕ Закрыть</button></div></div><div class="app-body"><aside class="side"><div class="side-user"><img class="avatar" id="sideAvatar" src="assets/haron-avatar.webp"><div><strong id="sideName">Игрок HARON</strong><small id="sideTag">@ILYA_K9</small></div></div><button class="side-btn active" data-pane="profile" onclick="showPane('profile')">◈ Обзор профиля</button><button class="side-btn" data-pane="friends" onclick="showPane('friends')">♧ Друзья <span class="count" id="requestCount">2</span></button><button class="side-btn" data-pane="edit" onclick="showPane('edit')">✎ Редактировать профиль</button><button class="side-btn" data-pane="settings" onclick="showPane('settings')">⚙ Приватность и безопасность</button><button class="side-btn" data-pane="keys" onclick="showPane('keys')">◇ Активация ключа</button></aside><div class="app-main">
+<section class="pane active" id="pane-profile"><div class="app-title"><div><h2>Мой профиль</h2><p>Твоя карточка игрока в HARON VISUALS</p></div><button class="btn small" onclick="showPane('edit')">Изменить профиль</button></div><div class="profile-cover" id="coverView"></div><div class="profile-info"><img class="avatar" id="profileAvatar" src="assets/haron-avatar.webp"><div><h2 id="profileNick">Игрок HARON <span class="status" id="profileStatus">В сети</span></h2><div class="muted tiny" id="profileHandle">@ILYA_K9 · 🇰🇬 Кыргызстан</div></div></div><p class="bio" id="profileBio">Добро пожаловать в мой профиль! Играю в Minecraft с HARON VISUALS ❄</p><div class="profile-grid"><div class="card"><h3>Игровая статистика <span class="muted tiny">· демо-данные</span></h3><div class="stat-grid"><div class="stat"><b>128 ч</b><small>Время в игре</small></div><div class="stat"><b>24</b><small>Дней активности</small></div><div class="stat"><b id="friendsTotal">3</b><small>Друзей</small></div></div><h3 style="margin-top:20px">Активность по серверам</h3><div class="server-row"><div class="server-icon">🌲</div><div><strong>ReallyWorld</strong><small>Последний раз: сегодня, 18:42</small></div><span class="right status">Был в сети</span></div><div class="server-row"><div class="server-icon">⚔️</div><div><strong>HolyWorld</strong><small>Последний раз: вчера, 21:16</small></div></div><div class="server-row"><div class="server-icon">🧊</div><div><strong>FunTime</strong><small>Последний раз: 2 дня назад</small></div></div></div><div class="card"><h3>Персональная ссылка</h3><p class="muted tiny">Делись профилем с друзьями в игре и соцсетях.</p><div class="field"><input id="shareLink" readonly value=""></div><button class="btn small primary" onclick="copyProfileLink()">Скопировать ссылку</button><h3 style="margin-top:22px">Друзья</h3><div id="profileFriends"></div><button class="btn small ghost" style="margin-top:10px" onclick="showPane('friends')">Все друзья →</button></div></div></section>
+<section class="pane" id="pane-friends"><div class="app-title"><div><h2>Друзья</h2><p>Находи игроков и управляй заявками в друзья</p></div></div><div class="card"><h3>Найти игрока</h3><div style="display:flex;gap:9px"><input id="friendSearch" placeholder="Введите username, например @ILYA_K9" style="flex:1;min-width:0;background:#0f0d19;border:1px solid #2f2a46;border-radius:11px;padding:12px;color:white;font-size:12px"><button class="btn primary" onclick="searchFriend()">Найти</button></div><div id="searchResult"></div></div><div class="friend-tabs" style="margin-top:20px"><button class="friend-tab active" onclick="friendTab('all',this)">Мои друзья</button><button class="friend-tab" onclick="friendTab('incoming',this)">Входящие <span id="incomingN">2</span></button><button class="friend-tab" onclick="friendTab('outgoing',this)">Исходящие</button></div><div class="friend-list" id="friendList"></div></section>
+<section class="pane" id="pane-edit"><div class="app-title"><div><h2>Редактировать профиль</h2><p>Настрой внешний вид и информацию о себе</p></div></div><div class="card"><div class="avatar-preview"><img id="editAvatarPreview" src="assets/haron-avatar.webp"><div><strong style="font-size:12px">Аватар профиля</strong><p class="muted tiny">PNG, JPG или WEBP</p><div style="display:flex;gap:8px;flex-wrap:wrap"><label class="btn small" for="avatarUpload">Загрузить аватар</label><button class="btn small ghost" type="button" onclick="resetAvatar()">Вернуть стандартный</button></div><p class="muted tiny" style="margin:8px 0 0">Можно перетащить картинку сюда. Любой размер — обрежем под квадрат.</p><input id="avatarUpload" type="file" accept="image/*" hidden onchange="pickAvatar(event)"></div></div><div class="row2"><div class="field"><label>Игровой ник</label><input id="nickInput" maxlength="24" placeholder="Например: Ilya"></div><div class="field"><label>Username для поиска друзей</label><input id="usernameInput" maxlength="20" placeholder="ILYA_K9"><small class="muted tiny" id="usernameCooldown">Username можно менять раз в 30 дней.</small></div></div><div class="row2"><div class="field"><label>Статус</label><select id="statusInput"><option>В сети</option><option>Не беспокоить</option><option>Невидимый</option></select></div><div class="field"><label>Страна</label><select id="countryInput"><option value="🇰🇬 Кыргызстан">🇰🇬 Кыргызстан</option><option value="🇷🇺 Россия">🇷🇺 Россия</option><option value="🇺🇸 США">🇺🇸 США</option><option value="🇺🇦 Украина">🇺🇦 Украина</option><option value="🇰🇿 Казахстан">🇰🇿 Казахстан</option><option value="🇧🇾 Беларусь">🇧🇾 Беларусь</option><option value="🌍 Другая">🌍 Другая</option></select></div></div><div class="field"><label>Описание профиля</label><textarea id="bioInput" maxlength="180" placeholder="Расскажи немного о себе..."></textarea></div><div class="field"><label>Фон профиля</label><div class="toolbar"><label class="btn small" for="coverUpload">Загрузить свой фон</label><input id="coverUpload" type="file" accept="image/*" hidden onchange="uploadImage(event,'cover')"><button class="btn small ghost" onclick="setDefaultCover()">Сбросить фон</button></div></div><button class="btn primary" onclick="saveProfile()">Сохранить изменения</button></div></section>
+<section class="pane" id="pane-settings"><div class="app-title"><div><h2>Настройки</h2><p>Приватность и безопасность аккаунта</p></div></div><div class="setting-group"><div class="setting-head">Приватность профиля</div><div class="setting-line"><div><strong>Кто видит мой профиль</strong><small>Аватар, никнейм, статус, описание и страну</small></div><select data-pref="profile"><option>Все пользователи</option><option>Только друзья</option><option>Никто</option></select></div><div class="setting-line"><div><strong>Кто может отправлять запросы</strong><small>Добавление в друзья</small></div><select data-pref="requests"><option>Все пользователи</option><option>Друзья друзей</option><option>Никто</option></select></div><div class="setting-line"><div><strong>Список друзей</strong><small>Видимость списка друзей</small></div><select data-pref="friends"><option>Все пользователи</option><option>Только друзья</option><option>Только я</option></select></div><div class="setting-line"><div><strong>Игровая статистика</strong><small>Время в игре и активность по серверам</small></div><select data-pref="stats"><option>Все пользователи</option><option>Только друзья</option><option>Только я</option></select></div><div class="setting-line"><div><strong>Где я играю</strong><small>Сервер, на котором я сейчас играю</small></div><select data-pref="server"><option>Все пользователи</option><option>Только друзья</option><option>Только я</option></select></div><div class="setting-line"><div><strong>Достижения и пины</strong><small>Видимость достижений</small></div><select data-pref="achievements"><option>Все пользователи</option><option>Только друзья</option><option>Только я</option></select></div><div class="setting-line"><div><strong>Инвентарь и косметика</strong><small>Кто видит твою косметику</small></div><select data-pref="inventory"><option>Все пользователи</option><option>Только друзья</option><option>Только я</option></select></div><div class="setting-line"><div><strong>Комментарии</strong><small>Кто может оставлять комментарии</small></div><select data-pref="comments"><option>Все пользователи</option><option>Только друзья</option><option>Никто</option></select></div></div><div class="setting-group"><div class="setting-head">Безопасность аккаунта</div><div class="setting-line"><div><strong>Email</strong><small id="emailText">Не привязан · Email не подтверждён</small></div><button class="btn small" onclick="demoAction('Подтверждение email будет доступно после подключения сервера.')">Подтвердить / изменить</button></div><div class="setting-line"><div><strong>Пароль</strong><small>Защищайте аккаунт надёжным паролем</small></div><button class="btn small" onclick="demoAction('Смена пароля появится после подключения настоящей авторизации.')">Изменить</button></div><div class="setting-line"><div><strong>Telegram</strong><small id="tgText">Аккаунт не привязан</small></div><button class="btn small" onclick="demoAction('Привязка Telegram требует Telegram-бота и серверной авторизации.')">Привязать</button></div></div><p class="muted tiny">Настройки приватности сохраняются в этом браузере в деморежиме.</p></section>
+<section class="pane" id="pane-keys"><div class="app-title"><div><h2>Активация ключа</h2><p>Открой доступ к возможностям HARON VISUALS</p></div></div><div class="card"><div style="font-size:35px">🔑</div><h3 style="margin-top:12px">Есть ключ активации?</h3><p class="muted tiny">Введи ключ, чтобы активировать доступ. Сейчас проверка работает только как интерфейсный пример.</p><div class="field"><label>Ключ активации</label><input id="keyInput" placeholder="HARON-XXXX-XXXX-XXXX"></div><button class="btn primary" onclick="activateKey()">Активировать ключ</button><div id="keyMessage" class="muted tiny" style="margin-top:12px"></div></div></section>
+<section class="pane" id="pane-public"><div class="app-title"><div><h2>Профиль игрока</h2><p>Просмотр профиля сообщества</p></div><button class="btn small" onclick="showPane('friends')">← К друзьям</button></div><div class="card profile-public" id="publicProfile"></div></section>
+</div></div></div></div><div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+const API_BASE='https://haronvisuals.onrender.com';
+const defaultAvatar='assets/haron-avatar.webp';
+let state={nick:'Игрок HARON',username:'',status:'В сети',country:'🇰🇬 Кыргызстан',bio:'',avatar:defaultAvatar,cover:'',lastUsernameChange:0,friends:[],incoming:[],outgoing:[],prefs:{}};
+let authToken=localStorage.getItem('haronToken')||'';
+let currentFriendTab='all';
+
+async function apiCall(endpoint,options={}){
+  const headers={'Content-Type':'application/json',...(authToken?{'Authorization':`Bearer ${authToken}`:{}})};
+  try{
+    const res=await fetch(API_BASE+endpoint,{...options,headers});
+    const data=await res.json();
+    if(!res.ok)throw new Error(data.error||'Ошибка API');
+    return data;
+  }catch(e){
+    console.error('API error:',e);
+    throw e;
+  }
+}
+
+function toast(t){let e=$('#toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2600)}
+
+async function login(username,password){
+  try{
+    const data=await apiCall('/api/login',{method:'POST',body:JSON.stringify({username,password})});
+    authToken=data.token;
+    localStorage.setItem('haronToken',authToken);
+    await loadProfile();
+    $('#authOverlay').classList.remove('open');
+    openApp('profile');
+    toast('Вход выполнен');
+  }catch(e){
+    toast(e.message||'Ошибка входа');
+  }
+}
+
+async function register(username,password){
+  try{
+    const data=await apiCall('/api/register',{method:'POST',body:JSON.stringify({username,password})});
+    authToken=data.token;
+    localStorage.setItem('haronToken',authToken);
+    await loadProfile();
+    $('#authOverlay').classList.remove('open');
+    openApp('profile');
+    toast('Регистрация успешна');
+  }catch(e){
+    toast(e.message||'Ошибка регистрации');
+  }
+}
+
+function logout(){
+  authToken='';
+  localStorage.removeItem('haronToken');
+  state={nick:'Игрок HARON',username:'',status:'В сети',country:'🇰🇬 Кыргызстан',bio:'',avatar:defaultAvatar,cover:'',lastUsernameChange:0,friends:[],incoming:[],outgoing:[],prefs:{}};
+  closeApp();
+  showAuth();
+  toast('Вы вышли из аккаунта');
+}
+
+function showAuth(){
+  $('#authOverlay').classList.add('open');
+  $('#app').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+async function loadProfile(){
+  if(!authToken)return showAuth();
+  try{
+    const[profile,me,friends,incoming,outgoing,settings]=await Promise.all([
+      apiCall('/api/profile'),
+      apiCall('/api/me'),
+      apiCall('/api/friends'),
+      apiCall('/api/friends/requests/incoming'),
+      apiCall('/api/friends/requests/outgoing'),
+      apiCall('/api/settings')
+    ]);
+    state.username=profile.username||me.username||'';
+    state.nick=profile.display_name||state.username||'Игрок HARON';
+    state.status=profile.status||'В сети';
+    state.country=profile.country||'🇰🇬 Кыргызстан';
+    state.bio=profile.bio||'';
+    state.avatar=profile.avatar_url||defaultAvatar;
+    state.cover=profile.cover_url||'';
+    state.lastUsernameChange=profile.last_username_change?new Date(profile.last_username_change).getTime():0;
+    state.friends=friends.friends||[];
+    state.incoming=incoming.requests||[];
+    state.outgoing=outgoing.requests||[];
+    state.prefs=settings.settings||{};
+    fillProfile();
+  }catch(e){
+    console.error('Load profile error:',e);
+    if(e.message.includes('Недействительный токен')||e.message.includes('Требуется авторизация')){
+      logout();
+    }
+  }
+}
+
+function openApp(p='profile'){
+  if(!authToken){showAuth();return}
+  $('#app').classList.add('open');
+  document.body.style.overflow='hidden';
+  $('#authOverlay').classList.remove('open');
+  showPane(p);
+  fillProfile();
+}
+
+function closeApp(){$('#app').classList.remove('open');document.body.style.overflow=''}
+
+function showPane(p){
+  document.querySelectorAll('.pane').forEach(x=>x.classList.remove('active'));
+  let el=$('#pane-'+p);
+  if(el)el.classList.add('active');
+  document.querySelectorAll('.side-btn').forEach(x=>x.classList.toggle('active',x.dataset.pane===p));
+  if(p==='friends')renderFriends();
+  if(p==='profile')fillProfile();
+  if(p==='edit')fillEdit();
+  if(p==='settings')loadPrefs();
+}
+
+function fillProfile(){
+  $('#sideAvatar').src=state.avatar;
+  $('#profileAvatar').src=state.avatar;
+  $('#sideName').textContent=state.nick;
+  $('#sideTag').textContent='@'+state.username;
+  $('#profileNick').childNodes[0].textContent=state.nick+' ';
+  $('#profileHandle').textContent='@'+state.username+' · '+state.country;
+  $('#profileBio').textContent=state.bio;
+  $('#profileStatus').textContent=state.status;
+  $('#profileStatus').style.color=state.status==='Не беспокоить'?'#f4c879':state.status==='Невидимый'?'#9a94b0':'#a5dfbd';
+  $('#friendsTotal').textContent=state.friends.length;
+  $('#requestCount').textContent=state.incoming.length;
+  $('#incomingN').textContent=state.incoming.length;
+  $('#shareLink').value=location.origin+location.pathname+'#profile/'+state.username;
+  $('#coverView').innerHTML=state.cover?`<img src="${state.cover}" alt="Фон профиля">`:'';
+  $('#profileFriends').innerHTML=state.friends.slice(0,3).map(f=>`<div class="friend-row" onclick="openFriend('${f.username}')" style="cursor:pointer"><img class="avatar" style="width:34px;height:34px" src="${f.avatar_url||defaultAvatar}"><div><strong>${esc(f.display_name||f.nick||f.username)}</strong><small>@${esc(f.username)}</small></div></div>`).join('')||'<span class="muted tiny">Пока нет друзей</span>';
+}
+
+function fillEdit(){
+  $('#nickInput').value=state.nick;
+  $('#usernameInput').value=state.username;
+  $('#statusInput').value=state.status;
+  $('#countryInput').value=state.country;
+  $('#bioInput').value=state.bio;
+  $('#editAvatarPreview').src=state.avatar;
+  let rem=state.lastUsernameChange?30-Math.floor((Date.now()-state.lastUsernameChange)/86400000):0;
+  $('#usernameCooldown').textContent=rem>0?`Сменить username можно через ${rem} дн.`:'Username можно изменить сейчас. Следующая смена — через 30 дней.';
+}
+
+async function saveProfile(){
+  let uname=$('#usernameInput').value.trim().replace(/^@/,'').toUpperCase();
+  if(!/^[A-Z0-9_]{3,20}$/.test(uname)){toast('Username: 3–20 символов, латиница, цифры и _');return}
+  try{
+    await apiCall('/api/profile',{method:'PUT',body:JSON.stringify({
+      display_name:$('#nickInput').value.trim()||'Игрок HARON',
+      username:uname,
+      status:$('#statusInput').value,
+      country:$('#countryInput').value,
+      bio:$('#bioInput').value.trim(),
+      avatar_url:state.avatar===defaultAvatar?'':state.avatar,
+      cover_url:state.cover
+    })});
+    await loadProfile();
+    fillEdit();
+    toast('Профиль сохранён');
+  }catch(e){
+    toast(e.message||'Ошибка сохранения');
+  }
+}
+
+function uploadImage(ev,type){
+  let f=ev.target.files[0];
+  if(!f)return;
+  if(f.size>1500000){toast('Выбери изображение до 1.5 МБ');return}
+  let reader=new FileReader();
+  reader.onload=async()=>{
+    if(type==='avatar'){
+      state.avatar=reader.result;
+      $('#editAvatarPreview').src=reader.result;
+    }else{
+      state.cover=reader.result;
+      $('#coverView').innerHTML=`<img src="${reader.result}" alt="Фон профиля">`;
+    }
+    try{
+      await apiCall('/api/profile',{method:'PUT',body:JSON.stringify({
+        avatar_url:type==='avatar'?reader.result:undefined,
+        cover_url:type==='cover'?reader.result:undefined
+      })});
+      toast('Изображение обновлено');
+    }catch(e){
+      toast('Ошибка загрузки изображения');
+    }
+  };
+  reader.readAsDataURL(f);
+}
+
+async function setDefaultCover(){
+  state.cover='';
+  try{
+    await apiCall('/api/profile',{method:'PUT',body:JSON.stringify({cover_url:''})});
+    fillProfile();
+    toast('Фон сброшен');
+  }catch(e){
+    toast('Ошибка сброса фона');
+  }
+}
+
+function friendTab(tab,btn){
+  currentFriendTab=tab;
+  document.querySelectorAll('.friend-tab').forEach(x=>x.classList.remove('active'));
+  btn.classList.add('active');
+  renderFriends();
+}
+
+function renderFriends(){
+  let arr=currentFriendTab==='all'?state.friends:currentFriendTab==='incoming'?state.incoming:state.outgoing;
+  let root=$('#friendList');
+  if(!arr.length){root.innerHTML='<div class="empty">Здесь пока пусто ❄</div>';return}
+  root.innerHTML=arr.map((f,i)=>{
+    const name=f.display_name||f.nick||f.username;
+    const avatar=f.avatar_url||f.avatar||defaultAvatar;
+    if(currentFriendTab==='incoming'){
+      return`<div class="friend-tile"><img src="${avatar}"><div style="min-width:0"><strong>${esc(name)}</strong><small>@${esc(f.username)}</small></div><button class="btn small primary right" onclick="acceptFriend(${f.id||i})">Принять</button><button class="btn small right" onclick="declineFriend(${f.id||i})">✕</button></div>`;
+    }
+    if(currentFriendTab==='outgoing'){
+      return`<div class="friend-tile"><img src="${avatar}"><div style="min-width:0"><strong>${esc(name)}</strong><small>@${esc(f.username)}</small></div><span class="right muted tiny">Ожидает</span></div>`;
+    }
+    return`<div class="friend-tile" onclick="openFriend('${f.username}')"><img src="${avatar}"><div style="min-width:0"><strong>${esc(name)}</strong><small>@${esc(f.username)}</small></div><span class="right status">${esc(f.status||'Оффлайн')}</span></div>`;
+  }).join('');
+}
+
+async function searchFriend(){
+  let q=$('#friendSearch').value.trim().replace(/^@/,'');
+  if(!q){toast('Введи username игрока');return}
+  try{
+    const data=await apiCall('/api/users/search?q='+encodeURIComponent(q));
+    if(!data.users.length){
+      $('#searchResult').innerHTML=`<div class="friend-row"><div><strong>Пользователь не найден</strong><small>Проверь правильность username</small></div></div>`;
+      return;
+    }
+    const f=data.users[0];
+    const exists=state.friends.some(x=>x.username===f.username)||state.outgoing.some(x=>x.username===f.username);
+    $('#searchResult').innerHTML=`<div class="friend-row"><img class="avatar" src="${f.avatar_url||defaultAvatar}" style="width:40px;height:40px"><div><strong>${esc(f.display_name)}</strong><small>@${esc(f.username)}</small></div><button class="btn small primary right" ${exists?'disabled':''} onclick="sendRequest('${f.username}')">${exists?'Уже добавлен':'Добавить'}</button></div>`;
+  }catch(e){
+    toast('Ошибка поиска');
+  }
+}
+
+async function sendRequest(username){
+  try{
+    await apiCall('/api/friends/request',{method:'POST',body:JSON.stringify({username})});
+    toast('Заявка отправлена');
+    await loadProfile();
+    renderFriends();
+  }catch(e){
+    toast(e.message||'Ошибка отправки заявки');
+  }
+}
+
+async function acceptFriend(id){
+  try{
+    await apiCall(`/api/friends/request/${id}/accept`,{method:'POST'});
+    toast('Заявка принята');
+    await loadProfile();
+    renderFriends();
+    fillProfile();
+  }catch(e){
+    toast('Ошибка принятия заявки');
+  }
+}
+
+async function declineFriend(id){
+  try{
+    await apiCall(`/api/friends/request/${id}/decline`,{method:'POST'});
+    toast('Заявка отклонена');
+    await loadProfile();
+    renderFriends();
+    fillProfile();
+  }catch(e){
+    toast('Ошибка отклонения заявки');
+  }
+}
+
+function openFriend(username){
+  let f=state.friends.find(x=>x.username===username)||{username,display_name:username,avatar_url:defaultAvatar,status:'Оффлайн'};
+  const name=f.display_name||f.nick||f.username;
+  const avatar=f.avatar_url||f.avatar||defaultAvatar;
+  $('#publicProfile').innerHTML=`<div class="public-head"><img src="${avatar}"><div><h2 style="margin:0 0 5px">${esc(name)}</h2><span class="muted tiny">@${esc(f.username)}</span><p class="status">${esc(f.status||'Оффлайн')}</p></div></div><p class="muted tiny" style="margin-top:20px">Профиль участника HARON VISUALS.</p><button class="btn small" onclick="removeFriend(${f.user_id})">Удалить из друзей</button>`;
+  showPane('public');
+}
+
+async function removeFriend(userId){
+  if(!confirm('Удалить из друзей?'))return;
+  try{
+    await apiCall(`/api/friends/${userId}`,{method:'DELETE'});
+    toast('Друг удалён');
+    await loadProfile();
+    showPane('friends');
+  }catch(e){
+    toast('Ошибка удаления');
+  }
+}
+
+function copyProfileLink(){
+  let input=$('#shareLink');
+  input.select();
+  navigator.clipboard?.writeText(input.value).then(()=>toast('Ссылка скопирована')).catch(()=>toast(input.value));
+}
+
+async function loadPrefs(){
+  document.querySelectorAll('[data-pref]').forEach(s=>{
+    s.value=state.prefs[s.dataset.pref]||s.options[0].value;
+    s.onchange=async()=>{
+      state.prefs[s.dataset.pref]=s.value;
+      try{
+        await apiCall('/api/settings',{method:'PUT',body:JSON.stringify({settings:state.prefs})});
+        toast('Настройка сохранена');
+      }catch(e){
+        toast('Ошибка сохранения настройки');
+      }
+    };
+  });
+}
+
+function activateKey(){
+  let k=$('#keyInput').value.trim();
+  if(!k){toast('Введи ключ активации');return}
+  $('#keyMessage').textContent='Проверка ключей активации работает в лаунчере. На сайте активация недоступна.';
+  toast('Используй лаунчер для активации ключа');
+}
+
+function demoAction(t){toast(t)}
+
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+function makeSnow(){
+  let s=$('#snow');
+  for(let i=0;i<48;i++){
+    let e=document.createElement('span');
+    e.className='flake';
+    e.style.left=Math.random()*100+'%';
+    e.style.animationDuration=(9+Math.random()*17)+'s';
+    e.style.animationDelay=(-Math.random()*24)+'s';
+    s.appendChild(e);
+  }
+}
+
+makeSnow();
+
+if(authToken){
+  loadProfile().then(()=>{
+    let hash=location.hash.match(/^#profile\/(.+)$/);
+    if(hash){
+      openApp('profile');
+      let u=decodeURIComponent(hash[1]);
+      if(u!==state.username){
+        openApp('friends');
+        $('#friendSearch').value=u;
+        searchFriend();
+      }
+    }
+  });
+}else{
+  setTimeout(showAuth,100);
+}
+
+window.addEventListener('keydown',e=>{if(e.key==='Escape')closeApp()});
+</script><script>
+(function(){
+var cmp=document.getElementById('cmp'),rng=document.getElementById('cmpRange');
+if(cmp&&rng){
+ var set=function(v){cmp.style.setProperty('--pos',v+'%')},touched=false;
+ rng.addEventListener('input',function(){touched=true;set(rng.value)});
+ var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if('IntersectionObserver' in window&&!reduce){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+   if(!e.isIntersecting)return;io.disconnect();
+   var t0=null,stops=[50,15,85,50],dur=2600;
+   (function step(t){
+    if(touched)return;if(t0===null)t0=t;
+    var k=Math.min((t-t0)/dur,1),seg=k*(stops.length-1),n=Math.min(Math.floor(seg),stops.length-2),f=seg-n;
+    f=f*f*(3-2*f);var v=stops[n]+(stops[n+1]-stops[n])*f;
+    set(v);rng.value=v;if(k<1)requestAnimationFrame(step)})(performance.now());
+  })},{threshold:.5});io.observe(cmp)}
+}
+var btn=document.getElementById('snowBtn');
+if(btn){
+ var KEY='haronSnow',on=true,saved=null;
+ try{saved=localStorage.getItem(KEY)}catch(e){}
+ if(saved!==null)on=saved==='1';
+ else if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)on=false;
+ var apply=function(){document.body.classList.toggle('no-snow',!on);btn.setAttribute('aria-pressed',on?'true':'false')};
+ apply();
+ btn.addEventListener('click',function(){on=!on;apply();try{localStorage.setItem(KEY,on?'1':'0')}catch(e){}});
+}
+})();
+</script>
+<script>
+(function(){
+document.documentElement.classList.add('js');
+var CFG={downloadUrl:'',version:'',size:'',platform:'',discord:'https://discord.gg/GCAcjCWGx',telegram:'https://t.me/haronvisuals'};
+var say=function(t){if(typeof toast==='function')toast(t)};
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* download button + meta */
+var dl=document.getElementById('dlBtn'),meta=document.getElementById('dlMeta');
+if(dl)dl.addEventListener('click',function(){
+ if(CFG.downloadUrl){window.open(CFG.downloadUrl,'_blank','noopener')}
+ else say('Ссылка на загрузку скоро появится — следи за новостями в Discord');
+});
+var parts=[CFG.version&&('Версия '+CFG.version),CFG.size,CFG.platform].filter(Boolean);
+if(meta&&parts.length){meta.textContent=parts.join(' · ');meta.hidden=false}
+
+/* socials */
+document.querySelectorAll('[data-social]').forEach(function(a){
+ var u=CFG[a.dataset.social];
+ if(u){a.href=u}else{a.addEventListener('click',function(e){e.preventDefault();say('Ссылка скоро появится')})}
+});
+
+/* scroll reveal */
+var targets=document.querySelectorAll('.section-head,.feature,.price,.faq,.cta,.cmp,.cmp-hint,.price-note');
+if('IntersectionObserver' in window&&!reduce){
+ var seen=new WeakMap();
+ targets.forEach(function(el){
+  var sib=Array.prototype.indexOf.call(el.parentNode.children,el);
+  el.style.setProperty('--i',Math.min(sib,5));el.classList.add('reveal');
+ });
+ var ro=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;var el=e.target;ro.unobserve(el);el.classList.add('in');
+  var done=function(){el.classList.remove('reveal','in');el.style.removeProperty('--i')};
+  el.addEventListener('transitionend',done,{once:true});setTimeout(done,1600);
+ })},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+ targets.forEach(function(el){ro.observe(el)});
+}
+
+/* sound (off by default) */
+var AC=null,soundOn=false,sbtn=document.getElementById('soundBtn');
+try{soundOn=localStorage.getItem('haronSound')==='1'}catch(e){}
+function ctx(){if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(C)AC=new C()}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function tone(f,t0,d,v){var c=ctx();if(!c)return;var o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;
+ var s=c.currentTime+t0;g.gain.setValueAtTime(0.0001,s);g.gain.exponentialRampToValueAtTime(v,s+.02);g.gain.exponentialRampToValueAtTime(0.0001,s+d);
+ o.connect(g);g.connect(c.destination);o.start(s);o.stop(s+d+.05)}
+function sndClick(){if(!soundOn)return;tone(880,0,.14,.05);tone(1318,.05,.18,.04)}
+function sndSparkle(big){if(!soundOn)return;var n=big?[784,988,1175,1568,1976]:[1318,1760];n.forEach(function(f,i){tone(f,i*.07,.35,.045)})}
+function paintSound(){if(!sbtn)return;sbtn.setAttribute('aria-pressed',soundOn?'true':'false');}
+paintSound();
+if(sbtn)sbtn.addEventListener('click',function(){soundOn=!soundOn;try{localStorage.setItem('haronSound',soundOn?'1':'0')}catch(e){}paintSound();if(soundOn){sndSparkle(false)}});
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.btn:not(#soundBtn),.price,.faq summary,.side-btn'))sndClick()});
+
+/* easter egg: crystals */
+var card=document.getElementById('avCard'),stage=card&&card.parentNode,clicks=0,timer=null;
+function shards(n,x,y,power){
+ if(!stage||reduce)return;
+ for(var i=0;i<n;i++){
+  var s=document.createElement('i');s.className='shard';var sz=7+Math.random()*13;
+  s.style.width=sz+'px';s.style.height=sz*(1+Math.random()*.8)+'px';
+  s.style.left=x+'%';s.style.top=y+'%';stage.appendChild(s);
+  var a=Math.random()*Math.PI*2,dist=(power*(.5+Math.random()))+'px',dx=Math.cos(a)*parseFloat(dist),dy=Math.sin(a)*parseFloat(dist)-20,r=(Math.random()-.5)*540;
+  var an=s.animate([{transform:'translate(-50%,-50%) scale(.2) rotate(0deg)',opacity:1},{transform:'translate(calc(-50% + '+dx+'px),calc(-50% + '+dy+'px)) scale(1) rotate('+r+'deg)',opacity:1,offset:.55},{transform:'translate(calc(-50% + '+dx*1.15+'px),calc(-50% + '+(dy+60)+'px)) scale(.4) rotate('+r*1.4+'deg)',opacity:0}],{duration:1100+Math.random()*700,easing:'cubic-bezier(.2,.7,.3,1)'});
+  an.onfinish=(function(el){return function(){el.remove()}})(s);
+ }
+}
+function poke(e){
+ var r=stage.getBoundingClientRect(),x=50,y=50;
+ if(e&&e.clientX!==undefined&&e.clientX>0){x=(e.clientX-r.left)/r.width*100;y=(e.clientY-r.top)/r.height*100}
+ clicks++;clearTimeout(timer);timer=setTimeout(function(){clicks=0},1800);
+ if(clicks>=5){clicks=0;shards(34,50,50,230);sndSparkle(true);say('✦ Кристальный взрыв!')}
+ else{shards(4,x,y,70);sndSparkle(false)}
+}
+if(card){card.addEventListener('click',poke);card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();poke(e)}})}
+})();
+</script>
+<script>
+(function(){
+var N=560,img=null,base=1,zoom=1,ox=0,oy=0,drag=null,box=null,cv,ctx,zr;
+function build(){
+ box=document.createElement('div');box.className='crop';box.hidden=true;
+ box.innerHTML='<div class="crop-box" role="dialog" aria-modal="true" aria-label="Обрезка аватара"><h3>Аватар</h3><p>Перетащи картинку и подбери масштаб.</p><canvas width="'+N+'" height="'+N+'"></canvas><input type="range" min="1" max="3" step="0.01" value="1" aria-label="Масштаб"><div class="crop-actions"><button class="btn ghost" type="button" data-a="cancel">Отмена</button><button class="btn primary" type="button" data-a="save">Сохранить</button></div></div>';
+ document.body.appendChild(box);
+ cv=box.querySelector('canvas');ctx=cv.getContext('2d');zr=box.querySelector('input');
+ zr.addEventListener('input',function(){setZoom(parseFloat(zr.value))});
+ cv.addEventListener('wheel',function(e){e.preventDefault();var z=Math.min(3,Math.max(1,zoom-e.deltaY*.0015));zr.value=z;setZoom(z)},{passive:false});
+ cv.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener('pointermove',function(e){if(!drag)return;var k=N/cv.getBoundingClientRect().width;ox+=(e.clientX-drag.x)*k;oy+=(e.clientY-drag.y)*k;drag={x:e.clientX,y:e.clientY};draw()});
+ cv.addEventListener('pointerup',function(){drag=null});
+ box.addEventListener('click',function(e){var a=e.target.getAttribute&&e.target.getAttribute('data-a');if(a==='cancel'||e.target===box)close();if(a==='save')save()});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!box.hidden)close()});
+}
+function size(){return {w:img.width*base*zoom,h:img.height*base*zoom}}
+function clamp(){var s=size();ox=Math.min(0,Math.max(N-s.w,ox));oy=Math.min(0,Math.max(N-s.h,oy))}
+function draw(){clamp();var s=size();ctx.clearRect(0,0,N,N);ctx.drawImage(img,ox,oy,s.w,s.h)}
+function setZoom(z){var s=size(),cx=(N/2-ox)/s.w,cy=(N/2-oy)/s.h;zoom=z;s=size();ox=N/2-cx*s.w;oy=N/2-cy*s.h;draw()}
+function open(){if(!box)build();base=Math.max(N/img.width,N/img.height);zoom=1;zr.value=1;var s=size();ox=(N-s.w)/2;oy=(N-s.h)/2;draw();box.hidden=false}
+function close(){if(box)box.hidden=true;img=null}
+function save(){
+ if(!img)return;
+ var o=document.createElement('canvas');o.width=o.height=256;o.getContext('2d').drawImage(cv,0,0,256,256);
+ var d=o.toDataURL('image/webp',.9);if(d.indexOf('data:image/webp')!==0)d=o.toDataURL('image/jpeg',.9);
+ state.avatar=d;try{persist()}catch(e){toast('Не удалось сохранить: память браузера заполнена');return}
+ fillProfile();fillEdit();close();toast('Аватар обновлён')
+}
+function load(f){
+ if(!f)return;if(!/^image\//.test(f.type)){toast('Выбери изображение: PNG, JPG или WEBP');return}
+ if(f.size>15*1024*1024){toast('Файл слишком большой, максимум 15 МБ');return}
+ var url=URL.createObjectURL(f),im=new Image();
+ im.onload=function(){img=im;open();URL.revokeObjectURL(url)};
+ im.onerror=function(){URL.revokeObjectURL(url);toast('Не удалось открыть это изображение')};
+ im.src=url
+}
+window.pickAvatar=function(ev){var f=ev.target.files&&ev.target.files[0];ev.target.value='';load(f)};
+window.resetAvatar=function(){state.avatar=defaultAvatar;persist();fillProfile();fillEdit();toast('Возвращён стандартный аватар')};
+document.addEventListener('dragover',function(e){var t=e.target.closest&&e.target.closest('.avatar-preview');if(t){e.preventDefault();t.classList.add('drop')}});
+document.addEventListener('dragleave',function(e){var t=e.target.closest&&e.target.closest('.avatar-preview');if(t)t.classList.remove('drop')});
+document.addEventListener('drop',function(e){var t=e.target.closest&&e.target.closest('.avatar-preview');if(t){e.preventDefault();t.classList.remove('drop');load(e.dataTransfer.files[0])}});
+function syncNav(){var n=document.getElementById('navAva');if(!n)return;var custom=state.avatar&&state.avatar!==defaultAvatar;n.classList.toggle('on',!!custom);if(custom)n.src=state.avatar}
+var _fp=window.fillProfile;window.fillProfile=function(){_fp.apply(this,arguments);syncNav()};
+syncNav();
+})();
+</script>
+</body></html>
